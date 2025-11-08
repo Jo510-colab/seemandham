@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>.card-box{background:#fff7e6;padding:20px;border-radius:12px;} .btn-main{background:#ff8800;color:#fff;font-weight:bold;}</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-warning">
+<div class="container">
+<a class="navbar-brand fw-bold" href="index.html">Seemandham</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#c"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="c">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+<li class="nav-item"><a class="nav-link active" href="checkout.html">Order</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="container my-5">
+<h2 class="text-center mb-4">Place Your Order</h2>
+<div class="card-box">
+<h5 class="fw-bold">Order Summary</h5>
+<p id="itemName"></p>
+<p id="itemPrice"></p>
+<hr>
+<p>Subtotal: ₹<span id="subtotal"></span></p>
+<p>Delivery Charge: ₹40</p>
+<p>GST (5%): ₹<span id="gst"></span></p>
+<hr>
+<h5>Total: ₹<span id="total"></span></h5>
+<hr>
+<a id="payNowLink" class="btn btn-main w-100 mb-2" href="payment.html">Pay Online (UPI)</a>
+<h5 class="fw-bold mt-4">Customer Details</h5>
+<input id="custName" class="form-control mb-2" placeholder="Your Name">
+<input id="custPhone" class="form-control mb-2" placeholder="Phone Number">
+<textarea id="custAddress" class="form-control mb-2" placeholder="Delivery Address"></textarea>
+<button onclick="sendOrder()" class="btn btn-main w-100 mt-2">Place Order via WhatsApp</button>
+</div>
+</div>
+<footer class="bg-warning text-center p-3"><p>© 2025 Seemandham Food Delivery</p></footer>
+<script>
+const params=new URLSearchParams(window.location.search);
+let item=params.get("item");
+let itemName=item?item:"10-in-1 Variety Combo";
+let price=item?20:100;
+let subtotal=price;
+let gst=(subtotal*0.05).toFixed(2);
+let total=subtotal+40+parseFloat(gst);
+document.getElementById("itemName").innerText="Item: "+itemName;
+document.getElementById("itemPrice").innerText="Price: ₹"+price;
+document.getElementById("subtotal").innerText=subtotal;
+document.getElementById("gst").innerText=gst;
+document.getElementById("total").innerText=total;
+document.getElementById("payNowLink").href=`payment.html?amount=${total}`;
+function sendOrder(){
+let n=document.getElementById("custName").value;
+let p=document.getElementById("custPhone").value;
+let a=document.getElementById("custAddress").value;
+if(!n||!p||!a){alert("Please fill all details.");return;}
+let msg=`New Order%0A%0AItem: ${itemName}%0ASubtotal: ₹${subtotal}%0ADelivery: ₹40%0AGST: ₹${gst}%0ATotal: ₹${total}%0A%0AName: ${n}%0APhone: ${p}%0AAddress: ${a}`;
+window.open("https://wa.me/919342540472?text="+msg,"_blank");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
